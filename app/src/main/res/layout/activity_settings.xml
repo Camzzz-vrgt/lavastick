@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lava_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="40dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Settings"
+            android:textColor="@color/lava_text"
+            android:textSize="30sp"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            style="@style/SectionHeader"
+            android:layout_marginTop="18dp"
+            android:text="Display" />
+
+        <include android:id="@+id/row_accent" layout="@layout/row_setting" />
+        <include android:id="@+id/row_nightlight" layout="@layout/row_setting" />
+        <include android:id="@+id/row_nl_intensity" layout="@layout/row_setting" />
+        <include android:id="@+id/row_nl_on" layout="@layout/row_setting" />
+        <include android:id="@+id/row_nl_off" layout="@layout/row_setting" />
+
+        <TextView
+            style="@style/SectionHeader"
+            android:text="Apps" />
+
+        <include android:id="@+id/row_hidden" layout="@layout/row_setting" />
+        <include android:id="@+id/row_storage" layout="@layout/row_setting" />
+        <include android:id="@+id/row_debloat" layout="@layout/row_setting" />
+        <include android:id="@+id/row_cleanup" layout="@layout/row_setting" />
+
+        <TextView
+            style="@style/SectionHeader"
+            android:text="Network" />
+
+        <include android:id="@+id/row_wifi" layout="@layout/row_setting" />
+        <include android:id="@+id/row_adblock" layout="@layout/row_setting" />
+
+        <TextView
+            style="@style/SectionHeader"
+            android:text="Security" />
+
+        <include android:id="@+id/row_lock" layout="@layout/row_setting" />
+
+        <TextView
+            style="@style/SectionHeader"
+            android:text="System" />
+
+        <include android:id="@+id/row_backup" layout="@layout/row_setting" />
+        <include android:id="@+id/row_restore" layout="@layout/row_setting" />
+        <include android:id="@+id/row_android_settings" layout="@layout/row_setting" />
+        <include android:id="@+id/row_devoptions" layout="@layout/row_setting" />
+        <include android:id="@+id/row_about" layout="@layout/row_setting" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="30dp" />
+    </LinearLayout>
+</ScrollView>

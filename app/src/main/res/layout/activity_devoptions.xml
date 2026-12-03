@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lava_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="40dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Developer options"
+            android:textColor="@color/lava_text"
+            android:textSize="30sp"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="System-level hooks — normal use never needs these"
+            android:textColor="@color/lava_text_dim"
+            android:textSize="13sp"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            style="@style/SectionHeader"
+            android:text="Home takeover" />
+
+        <include android:id="@+id/row_home" layout="@layout/row_setting" />
+        <include android:id="@+id/row_boot" layout="@layout/row_setting" />
+        <include android:id="@+id/row_redirect" layout="@layout/row_setting" />
+        <include android:id="@+id/row_accessibility" layout="@layout/row_setting" />
+
+        <TextView
+            style="@style/SectionHeader"
+            android:text="Root &amp; identity" />
+
+        <include android:id="@+id/row_root" layout="@layout/row_setting" />
+        <include android:id="@+id/row_mac" layout="@layout/row_setting" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="30dp" />
+    </LinearLayout>
+</ScrollView>

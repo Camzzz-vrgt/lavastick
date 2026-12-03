@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'dev.lavastick'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "dev.lavastick"
+        minSdk 22          // Fire OS 5.2.9.5 = Android 5.1.1 / API 22
+        targetSdk 22       // era-appropriate: no runtime-permission model, no bg restrictions
+        versionCode 1
+        versionName "0.2"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

@@ -1,0 +1,13 @@
+# heavy/local — not part of the project source
+android-sdk/
+cmdline-tools.zip
+backup/
+backups/
+recon/
+analysis/
+tools/
+apks/
+out/
+serve/
+local.properties
+*.log

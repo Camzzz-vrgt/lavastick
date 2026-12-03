@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lava_bg">#0E0E12</color>
+    <color name="lava_accent">#FF5A1F</color>
+    <color name="lava_text">#F2F2F2</color>
+    <color name="lava_text_dim">#9A9AA5</color>
+    <color name="lava_focus">#FF7A3D</color>
+    <color name="lava_card">#1A1A22</color>
+</resources>

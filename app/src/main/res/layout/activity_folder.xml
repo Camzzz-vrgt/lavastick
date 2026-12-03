@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingTop="44dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="bottom"
+        android:paddingLeft="56dp"
+        android:paddingRight="56dp"
+        android:layout_marginBottom="18dp">
+
+        <TextView
+            android:id="@+id/folder_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/lava_text"
+            android:textSize="30sp"
+            android:fontFamily="sans-serif-light" />
+
+        <TextView
+            android:id="@+id/folder_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="14dp"
+            android:layout_marginBottom="5dp"
+            android:textColor="@color/lava_accent"
+            android:textSize="13sp"
+            android:letterSpacing="0.15"
+            android:textAllCaps="true" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        android:paddingLeft="44dp"
+        android:paddingRight="44dp"
+        android:paddingBottom="30dp">
+
+        <LinearLayout
+            android:id="@+id/folder_grid"
+            android:clipToPadding="false"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:clipChildren="false"
+            android:paddingTop="10dp" />
+    </ScrollView>
+</LinearLayout>
