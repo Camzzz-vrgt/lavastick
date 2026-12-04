@@ -56,25 +56,21 @@ public class LockActivity extends Activity {
     }
 
     private void buildDots() {
-        for (int i = 0; i < PIN_LEN; i++) {
-            TextView dot = new TextView(this);
-            dot.setText("●");
-            dot.setTextSize(30);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT);
-            lp.setMargins(12, 0, 12, 0);
-            dot.setLayoutParams(lp);
-            dotsRow.addView(dot);
-        }
+        TextView dots = new TextView(this);
+        dots.setTextSize(30);
+        dots.setTextColor(0xFFFFFFFF);
+        dots.setTag("dots");
+        dotsRow.addView(dots);
         refreshDots();
     }
 
     private void refreshDots() {
-        for (int i = 0; i < dotsRow.getChildCount(); i++) {
-            ((TextView) dotsRow.getChildAt(i)).setTextColor(
-                    i < entered.length() ? 0xFFFFFFFF : 0x33FFFFFF);
-        }
+        // Windows-style: only as many dots as digits typed — the PIN
+        // length is never revealed. Entry length is uncapped visually.
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < entered.length(); i++) b.append("● ");
+        TextView dots = (TextView) dotsRow.findViewWithTag("dots");
+        if (dots != null) dots.setText(b.toString().trim());
     }
 
     private void buildPad() {
@@ -83,7 +79,7 @@ public class LockActivity extends Activity {
                 {"1", "2", "3"},
                 {"4", "5", "6"},
                 {"7", "8", "9"},
-                {"CLR", "0", "DEL"},
+                {"DEL", "0", "OK"},
         };
         for (String[] row : keys) {
             LinearLayout line = new LinearLayout(this);
@@ -114,13 +110,14 @@ public class LockActivity extends Activity {
     private void onPadKey(String label) {
         if ("DEL".equals(label)) {
             if (entered.length() > 0) entered.deleteCharAt(entered.length() - 1);
-        } else if ("CLR".equals(label)) {
-            entered.setLength(0);
-        } else if (entered.length() < PIN_LEN) {
+        } else if ("OK".equals(label)) {
+            refreshDots();
+            tryPin();
+            return;
+        } else if (entered.length() < 12) {
             entered.append(label);
         }
         refreshDots();
-        if (entered.length() == PIN_LEN) tryPin();
     }
 
     private void tryPin() {

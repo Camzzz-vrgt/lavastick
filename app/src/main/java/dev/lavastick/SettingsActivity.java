@@ -157,7 +157,7 @@ public class SettingsActivity extends Activity {
     private void updateLockSub(View r) {
         ((TextView) r.findViewById(R.id.row_sub)).setText(Lock.hasPin(this)
                 ? "PIN set — TV locks whenever the clock screen shows"
-                : "off — tap to set a 6-digit PIN");
+                : "off — tap to set a PIN");
     }
 
     private void showLockDialog() {
@@ -205,7 +205,7 @@ public class SettingsActivity extends Activity {
         input.setInputType(InputType.TYPE_CLASS_NUMBER
                 | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
         input.setFilters(new InputFilter[]{ new InputFilter.LengthFilter(6) });
-        input.setHint("6 digits");
+        input.setHint("4-8 digits");
         new AlertDialog.Builder(this)
                 .setTitle(first == null ? "Set lock PIN" : "Confirm PIN")
                 .setMessage(first == null
@@ -217,9 +217,9 @@ public class SettingsActivity extends Activity {
                         new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {
                         String pin = input.getText().toString().trim();
-                        if (pin.length() != 6) {
+                        if (pin.length() < 4 || pin.length() > 8) {
                             Toast.makeText(SettingsActivity.this,
-                                    "PIN must be exactly 6 digits",
+                                    "PIN must be 4-8 digits",
                                     Toast.LENGTH_LONG).show();
                             return;
                         }
