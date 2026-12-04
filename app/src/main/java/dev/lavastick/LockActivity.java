@@ -36,6 +36,18 @@ public class LockActivity extends Activity {
         buildDots();
         buildPad();
         Fonts.apply(this, findViewById(android.R.id.content));
+
+        final TextView clk = (TextView) findViewById(R.id.lock_clock);
+        final java.text.SimpleDateFormat fmt =
+                new java.text.SimpleDateFormat("h:mm a", java.util.Locale.getDefault());
+        final android.os.Handler h = new android.os.Handler();
+        final Runnable tick = new Runnable() {
+            @Override public void run() {
+                if (clk != null) clk.setText(fmt.format(new java.util.Date()));
+                h.postDelayed(this, 10000);
+            }
+        };
+        tick.run();
     }
 
     @Override protected void onResume() {
