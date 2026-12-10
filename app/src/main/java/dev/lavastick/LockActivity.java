@@ -37,6 +37,24 @@ public class LockActivity extends Activity {
         buildPad();
         Fonts.apply(this, findViewById(android.R.id.content));
 
+        // pixel wifi bars: 3 ascending blocks, lit by signal strength
+        final LinearLayout barsBox = (LinearLayout) findViewById(R.id.lock_bars);
+        final View[] bars = new View[3];
+        if (barsBox != null) {
+            int[] hts = {10, 16, 22};
+            for (int i = 0; i < 3; i++) {
+                View bar = new View(this);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        (int) (8 * getResources().getDisplayMetrics().density),
+                        (int) (hts[i] * getResources().getDisplayMetrics().density));
+                lp.setMargins((int) (3 * getResources().getDisplayMetrics().density), 0, 0, 0);
+                bar.setLayoutParams(lp);
+                bar.setBackgroundColor(0x33FFFFFF);
+                barsBox.addView(bar);
+                bars[i] = bar;
+            }
+        }
+
         final TextView clk = (TextView) findViewById(R.id.lock_clock);
         final java.text.SimpleDateFormat fmt =
                 new java.text.SimpleDateFormat("h:mm a", java.util.Locale.getDefault());
@@ -44,6 +62,20 @@ public class LockActivity extends Activity {
         final Runnable tick = new Runnable() {
             @Override public void run() {
                 if (clk != null) clk.setText(fmt.format(new java.util.Date()));
+                int lit = 0;
+                try {
+                    android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager)
+                            getApplicationContext().getSystemService(android.content.Context.WIFI_SERVICE);
+                    int rssi = wm != null && wm.getConnectionInfo() != null
+                            ? wm.getConnectionInfo().getRssi() : -127;
+                    if (rssi > -120) {
+                        int pct = Math.max(0, Math.min(100, (rssi + 100) * 100 / 45));
+                        lit = pct >= 66 ? 3 : pct >= 33 ? 2 : 1;
+                    }
+                } catch (Throwable ignored) { }
+                for (int i = 0; i < bars.length; i++)
+                    if (bars[i] != null)
+                        bars[i].setBackgroundColor(i < lit ? 0xF2FFFFFF : 0x33FFFFFF);
                 h.postDelayed(this, 10000);
             }
         };
@@ -97,7 +129,7 @@ public class LockActivity extends Activity {
         b.setTextColor(0xE6FFFFFF);
         b.setGravity(Gravity.CENTER);
         b.setFocusable(true);
-        b.setBackgroundResource(R.drawable.card_focus);
+        b.setBackgroundResource(R.drawable.pad_focus);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(150, 96);
         lp.setMargins(12, 12, 12, 12);
         b.setLayoutParams(lp);
