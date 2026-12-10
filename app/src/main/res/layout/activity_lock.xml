@@ -22,20 +22,21 @@
         android:orientation="horizontal"
         android:gravity="center_vertical">
 
-        <LinearLayout
-            android:id="@+id/lock_bars"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="bottom"
-            android:layout_marginRight="14dp" />
-
         <TextView
             android:id="@+id/lock_clock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="#F2FFFFFF"
             android:textSize="34sp" />
+
+        <LinearLayout
+            android:id="@+id/lock_bars"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="bottom"
+            android:paddingBottom="5dp"
+            android:layout_marginLeft="14dp" />
     </LinearLayout>
 
     <LinearLayout
