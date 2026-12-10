@@ -6,8 +6,8 @@
     <!-- back panel -->
     <item android:left="2dp" android:right="2dp" android:top="6dp" android:bottom="2dp">
         <shape android:shape="rectangle">
-            <corners android:topLeftRadius="6dp" android:topRightRadius="6dp"
-                android:bottomLeftRadius="8dp" android:bottomRightRadius="8dp" />
+            <corners android:topLeftRadius="0dp" android:topRightRadius="0dp"
+                android:bottomLeftRadius="0dp" android:bottomRightRadius="0dp" />
             <solid android:color="#3A3A46" />
         </shape>
     </item>
@@ -15,7 +15,7 @@
     <!-- tab bump -->
     <item android:left="6dp" android:top="1dp" android:bottom="46dp" android:right="52dp">
         <shape android:shape="rectangle">
-            <corners android:topLeftRadius="5dp" android:topRightRadius="5dp" />
+            <corners android:topLeftRadius="0dp" android:topRightRadius="0dp" />
             <solid android:color="#3A3A46" />
         </shape>
     </item>
@@ -23,7 +23,7 @@
     <!-- front flap -->
     <item android:left="2dp" android:right="2dp" android:top="12dp" android:bottom="2dp">
         <shape android:shape="rectangle">
-            <corners android:radius="7dp" />
+            <corners android:radius="0dp" />
             <gradient android:angle="270"
                 android:startColor="#4A4A5A"
                 android:endColor="#33333E" />

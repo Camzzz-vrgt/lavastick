@@ -6,7 +6,7 @@
                 android:startColor="#1A0A00"
                 android:endColor="#3D1400"
                 android:angle="0" />
-            <corners android:radius="6dp" />
+            <corners android:radius="0dp" />
         </shape>
     </item>
     <item android:width="48dp" android:height="48dp"
@@ -16,7 +16,7 @@
                 android:startColor="#FF7A3D"
                 android:endColor="#E63B00"
                 android:angle="135" />
-            <corners android:radius="10dp" />
+            <corners android:radius="0dp" />
         </shape>
     </item>
 </layer-list>

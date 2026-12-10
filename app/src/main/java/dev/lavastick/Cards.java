@@ -41,7 +41,7 @@ public final class Cards {
         } else {
             GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                     new int[]{lighten(e.tint), e.tint});
-            bg.setCornerRadius(dp(c, 14));
+            bg.setCornerRadius(0);
             banner.setImageDrawable(bg);
             icon.setImageDrawable(e.icon);
         }

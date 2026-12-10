@@ -24,13 +24,13 @@ public final class Ui {
 
         GradientDrawable press = new GradientDrawable();
         press.setShape(GradientDrawable.RECTANGLE);
-        press.setCornerRadius(r);
+        press.setCornerRadius(0);
         press.setColor(withAlpha(accent, 0x55));
         s.addState(new int[]{android.R.attr.state_pressed}, press);
 
         GradientDrawable focused = new GradientDrawable();
         focused.setShape(GradientDrawable.RECTANGLE);
-        focused.setCornerRadius(r);
+        focused.setCornerRadius(0);
         focused.setStroke(Cards.dp(c, 1), withAlpha(accent, 0xDD));
         s.addState(new int[]{android.R.attr.state_focused}, focused);
 
